@@ -115,23 +115,16 @@ const WORKS = [
 ];
 
 // ============================================================================
-// Behind-the-Scenes Stills (All 33 verified stills from bluemintfilms.com)
+// Behind-the-Scenes Stills (All 33 preserved stills in assets/images/)
 // ============================================================================
-const GALLERY_STILLS = [
-  ...Array.from({ length: 32 }, (_, idx) => {
-    const num = idx + 2;
-    return {
-      index: idx + 1,
-      src: `https://bluemintfilms.com/wp-content/uploads/2026/04/${num}-1-300x200.jpg`,
-      alt: `Blue Mint Films behind-the-scenes production still #${idx + 1}`,
-    };
-  }),
-  {
-    index: 33,
-    src: 'https://bluemintfilms.com/wp-content/uploads/2026/04/50d30c69-58ac-483d-9f86-03fa5a92a600-1-300x200.jpg',
-    alt: 'Blue Mint Films behind-the-scenes production still #33',
-  },
-];
+const GALLERY_STILLS = Array.from({ length: 33 }, (_, idx) => {
+  const num = idx + 1;
+  return {
+    index: num,
+    src: `assets/images/gallery-${String(num).padStart(2, '0')}.jpg`,
+    alt: `Blue Mint Films behind-the-scenes production still #${num}`,
+  };
+});
 
 // ============================================================================
 // Header Scroll, Mobile Drawer & Active Nav Tracking
@@ -192,14 +185,15 @@ function initNavigation() {
 }
 
 // ============================================================================
-// Showreel Video Controls
+// Showreel Video Controls (with fallback to YouTube Featured Film if missing)
 // ============================================================================
 function initShowreelControls() {
+  const stage = document.getElementById('reel-stage');
   const video = document.getElementById('showreel-video');
   const playBtn = document.getElementById('reel-play-btn');
   const muteBtn = document.getElementById('reel-mute-btn');
   const fsBtn = document.getElementById('reel-fullscreen-btn');
-  if (!video || !playBtn || !muteBtn || !fsBtn) return;
+  if (!stage || !video || !playBtn || !muteBtn || !fsBtn) return;
 
   const syncLabels = () => {
     playBtn.textContent = video.paused ? 'Play Reel' : 'Pause Reel';
@@ -225,6 +219,39 @@ function initShowreelControls() {
     if (video.requestFullscreen) {
       video.requestFullscreen().catch(() => {});
     }
+  });
+
+  video.addEventListener('error', () => {
+    const featured = WORKS[0];
+    const poster = document.createElement('img');
+    poster.className = 'reel-poster';
+    poster.src = featured.thumb;
+    poster.alt = `Blue Mint Films — ${featured.title}`;
+
+    const scrim = document.createElement('div');
+    scrim.className = 'reel-poster-scrim';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'reel-poster-overlay';
+
+    const title = document.createElement('h3');
+    title.className = 'reel-active-title';
+    title.textContent = featured.title;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'Play Featured Film';
+    btn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${featured.id}?autoplay=1&rel=0`;
+      iframe.title = featured.title;
+      iframe.allowFullscreen = true;
+      stage.replaceChildren(iframe);
+    });
+
+    overlay.append(title, btn);
+    stage.replaceChildren(poster, scrim, overlay);
   });
 
   video.addEventListener('play', syncLabels);
