@@ -1463,11 +1463,30 @@ textarea {
   min-height: 1.1em;
 }
 
+.sr-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .form-status {
   margin-top: 1rem;
   font-size: 0.9rem;
   line-height: 1.5;
   color: #86efac;
+}
+
+.form-status.is-error {
+  color: #fda4af;
 }
 
 .form-status a {

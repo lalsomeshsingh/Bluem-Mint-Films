@@ -557,25 +557,21 @@
           </div>
 
           <div class="contact-form-pane">
-            <h3>Start a Project Brief</h3>
-            <p class="form-sub">Send your requirements and we&rsquo;ll respond with a tailored production plan.</p>
+            <h3>Start a Project</h3>
+            <p class="form-sub">Enter your email or phone, pick your production scope, and send your message directly to us.</p>
 
             <form id="inquiry-form" novalidate>
-              <div class="form-row">
-                <div class="field">
-                  <label for="client-name">Your Name *</label>
-                  <input
-                    id="client-name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="e.g. Aarav Mehta"
-                    required
-                    minlength="2"
-                  />
-                  <span class="field-error" id="error-name" aria-live="polite"></span>
-                </div>
+              <input
+                type="text"
+                name="_honey"
+                id="form-honey"
+                class="sr-honey"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
 
+              <div class="form-row">
                 <div class="field">
                   <label for="client-email">Email or Phone *</label>
                   <input
@@ -583,11 +579,23 @@
                     name="contact"
                     type="text"
                     autocomplete="email"
-                    placeholder="name@brand.com or +91..."
+                    placeholder="name@brand.com or +91 98..."
                     required
-                    minlength="5"
+                    minlength="7"
                   />
                   <span class="field-error" id="error-contact" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="client-name">Your Name</label>
+                  <input
+                    id="client-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Optional"
+                  />
+                  <span class="field-error" id="error-name" aria-live="polite"></span>
                 </div>
               </div>
 
@@ -603,21 +611,21 @@
               </div>
 
               <div class="field">
-                <label for="project-brief">Brief / Timeline *</label>
+                <label for="project-brief">Message *</label>
                 <textarea
                   id="project-brief"
-                  name="brief"
+                  name="message"
                   rows="4"
-                  placeholder="Share your concept, target shoot window, or deliverables..."
+                  placeholder="Write your message, concept, target shoot window, or deliverables..."
                   required
-                  minlength="10"
+                  minlength="5"
                 ></textarea>
                 <span class="field-error" id="error-brief" aria-live="polite"></span>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary btn-full">
-                  Compose Production Brief
+                <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
+                  Send Message
                 </button>
               </div>
 

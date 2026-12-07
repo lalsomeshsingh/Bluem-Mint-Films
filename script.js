@@ -455,7 +455,7 @@ function initGallery() {
 }
 
 // ============================================================================
-// Project Inquiry Form Validation & Mailto Handoff
+// Project Inquiry Form — Direct Email Delivery via FormSubmit AJAX
 // ============================================================================
 function initInquiryForm() {
   const form = document.getElementById('inquiry-form');
@@ -463,7 +463,10 @@ function initInquiryForm() {
   const contactInput = document.getElementById('client-email');
   const scopeSelect = document.getElementById('project-type');
   const briefInput = document.getElementById('project-brief');
+  const honeyInput = document.getElementById('form-honey');
+  const submitBtn = document.getElementById('form-submit-btn');
   const statusEl = document.getElementById('form-status');
+  if (!form || !contactInput || !scopeSelect || !briefInput || !submitBtn || !statusEl) return;
 
   const errorMap = {
     name: document.getElementById('error-name'),
@@ -472,61 +475,87 @@ function initInquiryForm() {
   };
 
   const clearErrors = () => {
-    [nameInput, contactInput, briefInput].forEach((el) => el.classList.remove('is-invalid'));
-    Object.values(errorMap).forEach((el) => {
-      el.textContent = '';
+    [nameInput, contactInput, briefInput].forEach((el) => {
+      if (el) el.classList.remove('is-invalid');
     });
+    Object.values(errorMap).forEach((el) => {
+      if (el) el.textContent = '';
+    });
+    statusEl.classList.remove('is-error');
   };
 
-  form.addEventListener('submit', (event) => {
+  const isEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  const isPhone = (val) => /^\d{7,15}$/.test(val.replace(/[\s\-+().]/g, ''));
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     clearErrors();
-    statusEl.replaceChildren();
+    statusEl.textContent = '';
+
+    const contactVal = contactInput.value.trim();
+    const nameVal = nameInput ? nameInput.value.trim() : '';
+    const messageVal = briefInput.value.trim();
 
     let valid = true;
 
-    if (nameInput.value.trim().length < 2) {
-      nameInput.classList.add('is-invalid');
-      errorMap.name.textContent = 'Please enter your name.';
-      valid = false;
-    }
-
-    if (contactInput.value.trim().length < 5) {
+    if (!isEmail(contactVal) && !isPhone(contactVal)) {
       contactInput.classList.add('is-invalid');
-      errorMap.contact.textContent = 'Please enter a valid email or phone number.';
+      errorMap.contact.textContent = 'Please enter a valid email address or phone number.';
       valid = false;
     }
 
-    if (briefInput.value.trim().length < 10) {
+    if (messageVal.length < 5) {
       briefInput.classList.add('is-invalid');
-      errorMap.brief.textContent = 'Please share a brief summary (at least 10 characters).';
+      errorMap.brief.textContent = 'Please write a short message (at least 5 characters).';
       valid = false;
     }
 
     if (!valid) return;
 
-    const subject = encodeURIComponent(
-      `[Project Brief] ${scopeSelect.value} — ${nameInput.value.trim()}`
-    );
-    const bodyText = [
-      `Name: ${nameInput.value.trim()}`,
-      `Contact: ${contactInput.value.trim()}`,
-      `Scope: ${scopeSelect.value}`,
-      '',
-      'Brief / Timeline:',
-      briefInput.value.trim(),
-    ].join('\n');
-    const mailtoHref = `mailto:bluemintfilms@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+    const payload = {
+      contact: contactVal,
+      name: nameVal || 'Website Visitor',
+      production_scope: scopeSelect.value,
+      message: messageVal,
+      _subject: `[Blue Mint Films] ${scopeSelect.value} Inquiry`,
+      _template: 'table',
+      _honey: honeyInput ? honeyInput.value : '',
+    };
 
-    const msg = document.createElement('span');
-    msg.textContent = 'Brief ready! ';
+    if (isEmail(contactVal)) {
+      payload._replyto = contactVal;
+    }
 
-    const link = document.createElement('a');
-    link.href = mailtoHref;
-    link.textContent = 'Open in your email app to send to bluemintfilms@gmail.com';
+    const originalLabel = submitBtn.textContent.trim();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
 
-    statusEl.append(msg, link);
-    window.location.href = mailtoHref;
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/bluemintfilms@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !(data.success === true || data.success === 'true')) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      form.reset();
+      statusEl.textContent =
+        'Message sent! Our producers at Blue Mint Films have received your inquiry and will reach out shortly.';
+    } catch (err) {
+      statusEl.classList.add('is-error');
+      statusEl.textContent =
+        'Could not deliver right now. Please try again in a moment, or reach us at bluemintfilms@gmail.com / +91 70211 29653.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
   });
 }
 
