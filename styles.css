@@ -1173,15 +1173,15 @@ textarea {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 1.25rem;
 }
 
 .gallery-tile {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: #030b11;
   padding: 0;
@@ -1643,8 +1643,8 @@ textarea {
 }
 
 .lightbox-stage img {
-  max-height: 70vh;
-  width: auto;
+  width: min(100%, 760px);
+  max-height: 74vh;
   object-fit: contain;
 }
 
