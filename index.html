@@ -557,8 +557,8 @@
           </div>
 
           <div class="contact-form-pane">
-            <h3>Start a Project</h3>
-            <p class="form-sub">Enter your email or phone, pick your production scope, and send your message directly to us.</p>
+            <h3>Start a Project Brief</h3>
+            <p class="form-sub">Send your requirements and we&rsquo;ll respond with a tailored production plan.</p>
 
             <form id="inquiry-form" novalidate>
               <input
@@ -573,29 +573,31 @@
 
               <div class="form-row">
                 <div class="field">
+                  <label for="client-name">Your Name *</label>
+                  <input
+                    id="client-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g. Aarav Mehta"
+                    required
+                    minlength="2"
+                  />
+                  <span class="field-error" id="error-name" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
                   <label for="client-email">Email or Phone *</label>
                   <input
                     id="client-email"
                     name="contact"
                     type="text"
                     autocomplete="email"
-                    placeholder="name@brand.com or +91 98..."
+                    placeholder="name@brand.com or +91..."
                     required
-                    minlength="7"
+                    minlength="5"
                   />
                   <span class="field-error" id="error-contact" aria-live="polite"></span>
-                </div>
-
-                <div class="field">
-                  <label for="client-name">Your Name</label>
-                  <input
-                    id="client-name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="Optional"
-                  />
-                  <span class="field-error" id="error-name" aria-live="polite"></span>
                 </div>
               </div>
 
@@ -611,21 +613,21 @@
               </div>
 
               <div class="field">
-                <label for="project-brief">Message *</label>
+                <label for="project-brief">Brief / Timeline *</label>
                 <textarea
                   id="project-brief"
-                  name="message"
+                  name="brief"
                   rows="4"
-                  placeholder="Write your message, concept, target shoot window, or deliverables..."
+                  placeholder="Share your concept, target shoot window, or deliverables..."
                   required
-                  minlength="5"
+                  minlength="10"
                 ></textarea>
                 <span class="field-error" id="error-brief" aria-live="polite"></span>
               </div>
 
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
-                  Send Message
+                  Send Production Brief
                 </button>
               </div>
 

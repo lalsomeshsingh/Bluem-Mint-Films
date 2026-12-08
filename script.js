@@ -442,6 +442,9 @@ function initGallery() {
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) lightbox.close();
   });
+  lightbox.addEventListener('close', () => {
+    lightboxImg.removeAttribute('src');
+  });
   prevBtn.addEventListener('click', () => updateLightbox(activeIndex - 1));
   nextBtn.addEventListener('click', () => updateLightbox(activeIndex + 1));
 
@@ -498,26 +501,32 @@ function initInquiryForm() {
 
     let valid = true;
 
-    if (!isEmail(contactVal) && !isPhone(contactVal)) {
-      contactInput.classList.add('is-invalid');
-      errorMap.contact.textContent = 'Please enter a valid email address or phone number.';
+    if (nameVal.length < 2) {
+      nameInput.classList.add('is-invalid');
+      errorMap.name.textContent = 'Please enter your name.';
       valid = false;
     }
 
-    if (messageVal.length < 5) {
+    if (!isEmail(contactVal) && !isPhone(contactVal)) {
+      contactInput.classList.add('is-invalid');
+      errorMap.contact.textContent = 'Please enter a valid email or phone number.';
+      valid = false;
+    }
+
+    if (messageVal.length < 10) {
       briefInput.classList.add('is-invalid');
-      errorMap.brief.textContent = 'Please write a short message (at least 5 characters).';
+      errorMap.brief.textContent = 'Please share a brief summary (at least 10 characters).';
       valid = false;
     }
 
     if (!valid) return;
 
     const payload = {
+      name: nameVal,
       contact: contactVal,
-      name: nameVal || 'Website Visitor',
       production_scope: scopeSelect.value,
-      message: messageVal,
-      _subject: `[Blue Mint Films] ${scopeSelect.value} Inquiry`,
+      brief: messageVal,
+      _subject: `[Project Brief] ${scopeSelect.value} — ${nameVal}`,
       _template: 'table',
       _honey: honeyInput ? honeyInput.value : '',
     };

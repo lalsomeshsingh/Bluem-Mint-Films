@@ -1173,8 +1173,8 @@ textarea {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.15rem;
 }
 
 .gallery-tile {
@@ -1662,7 +1662,8 @@ textarea {
 }
 
 .lightbox-stage img {
-  width: min(100%, 760px);
+  width: auto;
+  max-width: min(100%, 600px);
   max-height: 74vh;
   object-fit: contain;
 }
